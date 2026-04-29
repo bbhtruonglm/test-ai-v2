@@ -406,28 +406,30 @@ export default function App() {
       )}
 
       <main className="flex-1 flex flex-col overflow-hidden">
-        <AppHeader
-          isRunning={isRunning}
-          onBack={
-            currentView === 'RUNNING'
-              ? () => {
-                  setIsRunning(false);
-                  setCurrentView('DASHBOARD');
-                }
-              : currentView === 'LOG_DETAILS' || currentView === 'SCENARIO_EDITOR'
-              ? () => setCurrentView('DASHBOARD')
-              : undefined
-          }
-          onRunTest={handleRunTest}
-          rightContent={
-            currentView === 'RUNNING' 
-              ? runningHeaderContent 
-              : currentView === 'LOG_DETAILS' 
-                ? logDetailsHeaderContent 
+        {currentView !== 'SCENARIO_EDITOR' && (
+          <AppHeader
+            isRunning={isRunning}
+            onBack={
+              currentView === 'RUNNING'
+                ? () => {
+                    setIsRunning(false);
+                    setCurrentView('DASHBOARD');
+                  }
+                : currentView === 'LOG_DETAILS'
+                ? () => setCurrentView('DASHBOARD')
                 : undefined
-          }
-          showRunActions={currentView !== 'SCENARIO_EDITOR' && currentView !== 'RUNNING'}
-        />
+            }
+            onRunTest={handleRunTest}
+            rightContent={
+              currentView === 'RUNNING' 
+                ? runningHeaderContent 
+                : currentView === 'LOG_DETAILS' 
+                  ? logDetailsHeaderContent 
+                  : undefined
+            }
+            showRunActions={currentView !== 'RUNNING'}
+          />
+        )}
 
         <div className="flex-1 flex overflow-hidden">{renderCurrentView()}</div>
       </main>
