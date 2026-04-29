@@ -1,0 +1,6 @@
+{
+  "name": "AgentTest Enterprise",
+  "description": "An automated testing platform for LLM agents, featuring real-time evaluation, campaign management, and parallel model comparison.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["AI-powered testing", "Real-time streaming", "Batch evaluations"]
+}
